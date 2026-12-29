@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>European Public Procurement Data APIs | Elio Scipioni</title>
+  <meta name="description" content="Clean, structured tender and contract-award data from official open-data sources in the UK, the EU and Germany, ready for spreadsheets, automation tools and AI agents.">
+  <link rel="canonical" href="https://elscipio.github.io/apify-actors-landing/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="European Public Procurement Data APIs">
+  <meta property="og:description" content="Clean, structured tender and contract-award data from official open-data sources in the UK, the EU and Germany, ready for spreadsheets, automation tools and AI agents.">
+  <meta property="og:url" content="https://elscipio.github.io/apify-actors-landing/">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="European Public Procurement Data APIs">
+  <meta name="twitter:description" content="Clean, structured tender and contract-award data from official open-data sources in the UK, the EU and Germany.">
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --ink: #1c1917;
+      --muted: #44403c;
+      --line: #d6d3d1;
+      --accent: #1e3a5f;
+      --accent-hover: #152a45;
+      --code-bg: #1c1917;
+      --code-ink: #f5f5f4;
+      --focus: #1d4ed8;
+      --max: 68rem;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .skip {
+      position: absolute;
+      left: 0.75rem;
+      top: -3rem;
+      z-index: 10;
+      padding: 0.5rem 0.75rem;
+      background: var(--ink);
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .skip:focus {
+      top: 0.75rem;
+    }
+
+    header,
+    main,
+    footer {
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .site-header .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 650;
+      letter-spacing: 0.01em;
+    }
+
+    .brand a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    .hero {
+      padding: 3.25rem 0 2.5rem;
+    }
+
+    .kicker {
+      margin: 0 0 0.75rem;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.8rem;
+      font-weight: 650;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.25;
+      font-weight: 650;
+    }
+
+    h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      max-width: 18ch;
+    }
+
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+    }
+
+    h3 {
+      margin: 1.5rem 0 0.5rem;
+      font-size: 1.05rem;
+    }
+
+    .lede {
+      margin: 0 0 1rem;
+      max-width: 42rem;
+      font-size: 1.15rem;
+      color: var(--muted);
+    }
+
+    .byline {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.1rem;
+      border-radius: 0.35rem;
+      background: var(--accent);
+      color: #fff;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .btn-secondary:hover {
+      background: #e8eef5;
+      color: var(--accent-hover);
+    }
+
+    section {
+      padding: 2.5rem 0;
+    }
+
+    .section-intro {
+      max-width: 42rem;
+      color: var(--muted);
+    }
+
+    .actor {
+      margin-top: 1.5rem;
+      padding: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 0.5rem;
+    }
+
+    .actor h2 {
+      margin-bottom: 0.35rem;
+    }
+
+    .meta {
+      margin: 0 0 1rem;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 48rem) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    ul.plain {
+      margin: 0.4rem 0 0;
+      padding-left: 1.15rem;
+    }
+
+    ul.plain li + li {
+      margin-top: 0.3rem;
+    }
+
+    .note {
+      margin: 0.75rem 0 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .stat {
+      margin: 1rem 0 0;
+      padding: 0.85rem 1rem;
+      background: #eef3f8;
+      border-left: 3px solid var(--accent);
+    }
+
+    pre {
+      margin: 0.5rem 0 0;
+      padding: 0.9rem 1rem;
+      overflow-x: auto;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-radius: 0.35rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 0.9em;
+    }
+
+    .label {
+      margin: 1.15rem 0 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.8rem;
+      font-weight: 650;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .price {
+      margin: 1.25rem 0 1rem;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.98rem;
+    }
+
+    .cards {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    @media (min-width: 48rem) {
+      .cards {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .card {
+      padding: 1.15rem 1.2rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 0.5rem;
+    }
+
+    .card h3 {
+      margin-top: 0;
+    }
+
+    .steps {
+      margin: 1rem 0 0;
+      padding-left: 1.2rem;
+    }
+
+    .steps li + li {
+      margin-top: 0.55rem;
+    }
+
+    footer {
+      margin-top: 1rem;
+      padding-top: 1.75rem;
+      padding-bottom: 2rem;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer p {
+      margin: 0 0 0.65rem;
+    }
+
+    @media (max-width: 40rem) {
+      .actor {
+        padding: 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <p class="brand"><a href="#top">European Public Procurement Data APIs</a></p>
+      <nav aria-label="Page">
+        <ul>
+          <li><a href="#uk">UK</a></li>
+          <li><a href="#eu">EU</a></li>
+          <li><a href="#de">Germany</a></li>
+          <li><a href="#who">Who it's for</a></li>
+          <li><a href="#how">How it works</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <p class="kicker">Apify Actors</p>
+        <h1 id="hero-title">European Public Procurement Data APIs</h1>
+        <p class="lede">Clean, structured tender and contract-award data from official open-data sources in the UK, the EU and Germany, ready for spreadsheets, automation tools and AI agents.</p>
+        <p class="byline">Built by Elio Scipioni. Profile: <a href="https://apify.com/elscipio">apify.com/elscipio</a>.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#actors">View the three Actors</a>
+          <a class="btn btn-secondary" href="https://apify.com/elscipio">Open Apify profile</a>
+        </div>
+      </section>
+
+      <section id="actors" aria-labelledby="actors-title">
+        <h2 id="actors-title">Actors</h2>
+        <p class="section-intro">Each Actor runs on Apify and returns structured records from official public sources. Pricing is Pay-Per-Event: you pay per result returned.</p>
+
+        <article class="actor" id="uk" aria-labelledby="uk-title">
+          <h2 id="uk-title">UK Public Tenders &amp; Awards (Find a Tender + Contracts Finder)</h2>
+          <p class="meta">API id: <code>elscipio~uk-public-tenders</code></p>
+          <p>Merged and deduplicated feed of UK public tenders and contract awards from the official public OCDS 1.1 APIs of Find a Tender (Central Digital Platform, Procurement Act 2023) and Contracts Finder.</p>
+
+          <div class="grid-2">
+            <div>
+              <h3>Data sources</h3>
+              <ul class="plain">
+                <li>Find a Tender — official public OCDS 1.1 API (Central Digital Platform, Procurement Act 2023)</li>
+                <li>Contracts Finder — official public OCDS 1.1 API</li>
+              </ul>
+              <h3>Filters</h3>
+              <ul class="plain">
+                <li>CPV prefixes, keywords, buyer name</li>
+                <li>Minimum and maximum value in GBP</li>
+                <li>Publication date range</li>
+                <li>Notice stage: tender, planning/pipeline, award</li>
+                <li>Above-threshold only; SME-suitable only</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Key fields</h3>
+              <ul class="plain">
+                <li>Notice type (for example UK4)</li>
+                <li>Above-threshold flag</li>
+                <li>Net and gross values</li>
+                <li>Buyer PPON IDs</li>
+                <li>CPV codes, deadlines, links</li>
+              </ul>
+              <h3>Use cases</h3>
+              <ul class="plain">
+                <li>Monitor new UK tenders that match CPV codes, keywords, buyer or value</li>
+                <li>Separate above-threshold and SME-suitable notices</li>
+                <li>Export tender and award rows to a spreadsheet, CRM or workflow</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="label">Example input</p>
+          <pre><code>{"sources": ["find_a_tender", "contracts_finder"], "stages": ["tender"], "publishedFrom": "7d", "keywords": ["software"], "maxItems": 50}</code></pre>
+          <p class="note">Input field names: <code>sources</code>, <code>stages</code>, <code>publishedFrom</code>, <code>publishedTo</code>, <code>keywords</code>, <code>cpvPrefixes</code>, <code>buyerName</code>, <code>minValueGbp</code>, <code>maxValueGbp</code>, <code>aboveThresholdOnly</code>, <code>smeSuitableOnly</code>, <code>maxItems</code>, <code>includeRawOcds</code>.</p>
+
+          <p class="label">Example API call</p>
+          <pre><code>curl -X POST "https://api.apify.com/v2/acts/elscipio~uk-public-tenders/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"stages":["tender"],"publishedFrom":"7d","maxItems":5}'</code></pre>
+
+          <p class="label">Example output (illustrative, abbreviated)</p>
+          <pre><code>[
+  {
+    "noticeType": "UK4",
+    "aboveThreshold": true,
+    "valueNetGbp": 120000,
+    "valueGrossGbp": 144000,
+    "buyerPpon": "PPON-EXAMPLE",
+    "cpvCodes": ["48000000"],
+    "deadline": "2026-01-20",
+    "link": "https://www.find-tender.service.gov.uk/"
+  }
+]</code></pre>
+
+          <p class="price"><strong>Pricing:</strong> $3.50 per 1,000 results on the Apify Free plan, down to $2.00 per 1,000 on higher Apify plans.</p>
+          <a class="btn" href="https://apify.com/elscipio/uk-public-tenders">Open in Apify Store</a>
+        </article>
+
+        <article class="actor" id="eu" aria-labelledby="eu-title">
+          <h2 id="eu-title">EU Public Tenders &amp; Grants (TED API v3 + EU Funding &amp; Tenders SEDIA)</h2>
+          <p class="meta">API id: <code>elscipio~eu-public-tenders-grants</code></p>
+          <p>Structured records from TED Europa Search API v3 (Tenders Electronic Daily, EU Member States + EEA) and the EU Funding &amp; Tenders Portal SEDIA API (Horizon Europe, Digital Europe, LIFE, Erasmus+, cascade funding and EU institutional tenders).</p>
+
+          <div class="grid-2">
+            <div>
+              <h3>Data sources</h3>
+              <ul class="plain">
+                <li>TED Europa Search API v3 — Tenders Electronic Daily (EU Member States + EEA)</li>
+                <li>EU Funding &amp; Tenders Portal SEDIA API — Horizon Europe, Digital Europe, LIFE, Erasmus+, cascade funding and EU institutional tenders</li>
+              </ul>
+              <h3>Filters</h3>
+              <ul class="plain">
+                <li>Country, CPV, keyword, value</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Key fields</h3>
+              <ul class="plain">
+                <li>Notice/call ID, title, description, portal URL</li>
+                <li>Buyer name, country and city</li>
+                <li>Contract awards and winners where published</li>
+              </ul>
+              <h3>Use cases</h3>
+              <ul class="plain">
+                <li>Track EU and EEA tender notices alongside EU funding calls</li>
+                <li>Filter by country, CPV, keyword or value</li>
+                <li>Collect buyer details and published award winners for prospecting or analysis</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="label">Example input</p>
+          <pre><code>{"maxItems": 5}</code></pre>
+          <p class="note">Country, CPV and keyword filters are available in the Store input form.</p>
+
+          <p class="label">Example output (illustrative, abbreviated)</p>
+          <pre><code>[
+  {
+    "id": "NOTICE-OR-CALL-ID",
+    "title": "Example notice or call title",
+    "description": "Abbreviated description.",
+    "portalUrl": "https://ted.europa.eu/",
+    "buyerName": "Example contracting authority",
+    "buyerCountry": "BE",
+    "buyerCity": "Brussels",
+    "winners": []
+  }
+]</code></pre>
+
+          <p class="price"><strong>Pricing:</strong> $3.00 per 1,000 results on the Free plan, down to $2.40 per 1,000 on higher plans.</p>
+          <a class="btn" href="https://apify.com/elscipio/eu-public-tenders-grants">Open in Apify Store</a>
+        </article>
+
+        <article class="actor" id="de" aria-labelledby="de-title">
+          <h2 id="de-title">Germany Public Tenders &amp; Awards (Öffentliche Vergabe OCDS)</h2>
+          <p class="meta">API id: <code>elscipio~de-public-tenders</code></p>
+          <p>Clean rows from the official Bekanntmachungsservice open-data API at oeffentlichevergabe.de. The source publishes daily OCDS 1.1 exports under CC0 1.0 and covers federal notices, all 16 Bundesländer, and municipal / sub-threshold notices. The Actor downloads and unpacks the daily ZIP exports and returns clean rows.</p>
+
+          <div class="grid-2">
+            <div>
+              <h3>Data sources</h3>
+              <ul class="plain">
+                <li>Official Bekanntmachungsservice open-data API at oeffentlichevergabe.de</li>
+                <li>Daily OCDS 1.1 exports under CC0 1.0</li>
+                <li>Federal, all 16 Bundesländer, and municipal / sub-threshold notices</li>
+              </ul>
+              <h3>Filters</h3>
+              <ul class="plain">
+                <li>Bundesland/NUTS and CPV filters are available</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Key fields</h3>
+              <ul class="plain">
+                <li>Buyer email and phone</li>
+                <li>CPV codes</li>
+                <li>NUTS regions mapped to Bundesländer</li>
+                <li>E-procurement portal links</li>
+                <li>Contract-award winners</li>
+              </ul>
+              <h3>Use cases</h3>
+              <ul class="plain">
+                <li>Build lists of German public buyers with published contact details</li>
+                <li>Filter notices by Bundesland/NUTS or CPV</li>
+                <li>Follow e-procurement portal links and published award winners</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="stat">In a live sample of 715 notices published on 22 December 2026, 99.3% included a buyer email address.</p>
+
+          <p class="label">Example input</p>
+          <pre><code>{"maxItems": 5}</code></pre>
+          <p class="note">Bundesland/NUTS and CPV filters are available.</p>
+
+          <p class="label">Example output (illustrative, abbreviated)</p>
+          <pre><code>[
+  {
+    "buyerEmail": "procurement@example.gov.de",
+    "buyerPhone": "+49 30 000000",
+    "cpvCodes": ["45000000"],
+    "nuts": "DE300",
+    "bundesland": "Berlin",
+    "portalUrl": "https://www.oeffentlichevergabe.de/",
+    "winners": []
+  }
+]</code></pre>
+
+          <p class="price"><strong>Pricing:</strong> $3.00 per 1,000 results on the Free plan, down to $2.00 per 1,000 on higher plans.</p>
+          <a class="btn" href="https://apify.com/elscipio/de-public-tenders">Open in Apify Store</a>
+        </article>
+      </section>
+
+      <section id="who" aria-labelledby="who-title">
+        <h2 id="who-title">Who it's for</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Sales and bid teams</h3>
+            <p>Monitoring new tenders.</p>
+          </article>
+          <article class="card">
+            <h3>Lead-generation agencies</h3>
+            <p>Building prospect lists of public buyers and contract winners.</p>
+          </article>
+          <article class="card">
+            <h3>Grant and tender consultants</h3>
+            <p>Tracking calls for clients.</p>
+          </article>
+          <article class="card">
+            <h3>Developers and analysts</h3>
+            <p>Feeding procurement data into dashboards, CRMs, n8n/Make/Zapier workflows or AI agents (MCP).</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="how" aria-labelledby="how-title">
+        <h2 id="how-title">How it works</h2>
+        <ol class="steps">
+          <li>The Actors run on Apify.</li>
+          <li>Call them from Apify Console, the Apify API, or integrations.</li>
+          <li>Export results as JSON, CSV or Excel.</li>
+          <li>Pay only per result returned (Pay-Per-Event). There is no subscription from the Actor itself.</li>
+          <li>No API keys are needed for the underlying official sources.</li>
+          <li>The Actors do not use a headless browser or proxies.</li>
+        </ol>
+        <p class="note">Replace <code>YOUR_APIFY_TOKEN</code> in the API example with your own Apify token. The example uses a placeholder only.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>&copy; 2026 Elio Scipioni. <a href="https://apify.com/elscipio">Apify profile</a>.</p>
+      <p>Data comes from official public sources; check each source's terms. Not affiliated with the UK Government, the European Commission or the German Federal Government.</p>
+    </div>
+  </footer>
+</body>
+</html>
