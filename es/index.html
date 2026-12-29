@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>APIs de datos de contratación pública europea | Elio Scipioni</title>
+  <meta name="description" content="Datos limpios y estructurados de licitaciones y adjudicaciones de fuentes oficiales de datos abiertos en el Reino Unido, la UE y Alemania, listos para hojas de cálculo, herramientas de automatización y agentes de IA.">
+  <link rel="canonical" href="https://elscipio.github.io/apify-actors-landing/es/">
+  <link rel="alternate" hreflang="en" href="https://elscipio.github.io/apify-actors-landing/">
+  <link rel="alternate" hreflang="it" href="https://elscipio.github.io/apify-actors-landing/it/">
+  <link rel="alternate" hreflang="de" href="https://elscipio.github.io/apify-actors-landing/de/">
+  <link rel="alternate" hreflang="es" href="https://elscipio.github.io/apify-actors-landing/es/">
+  <link rel="alternate" hreflang="pt" href="https://elscipio.github.io/apify-actors-landing/pt/">
+  <link rel="alternate" hreflang="fr" href="https://elscipio.github.io/apify-actors-landing/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://elscipio.github.io/apify-actors-landing/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="APIs de datos de contratación pública europea">
+  <meta property="og:description" content="Datos limpios y estructurados de licitaciones y adjudicaciones de fuentes oficiales de datos abiertos en el Reino Unido, la UE y Alemania, listos para hojas de cálculo, herramientas de automatización y agentes de IA.">
+  <meta property="og:url" content="https://elscipio.github.io/apify-actors-landing/es/">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="APIs de datos de contratación pública europea">
+  <meta name="twitter:description" content="Datos limpios y estructurados de licitaciones y adjudicaciones de fuentes oficiales de datos abiertos en el Reino Unido, la UE y Alemania.">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <p class="brand"><a href="#top">APIs de datos de contratación pública europea</a></p>
+      <div class="header-tools">
+        <nav aria-label="Página">
+          <ul>
+            <li><a href="#uk">Reino Unido</a></li>
+            <li><a href="#eu">UE</a></li>
+            <li><a href="#de">Alemania</a></li>
+            <li><a href="#who">Para quién es</a></li>
+            <li><a href="#how">Cómo funciona</a></li>
+          </ul>
+        </nav>
+        <nav class="lang" aria-label="Idioma">
+          <ul>
+            <li><a href="../" hreflang="en" lang="en">English</a></li>
+            <li><a href="../it/" hreflang="it" lang="it">Italiano</a></li>
+            <li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li>
+            <li><a href="./" hreflang="es" lang="es" aria-current="page">Español</a></li>
+            <li><a href="../pt/" hreflang="pt" lang="pt">Português</a></li>
+            <li><a href="../fr/" hreflang="fr" lang="fr">Français</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <p class="kicker">Actors de Apify</p>
+        <h1 id="hero-title">APIs de datos de contratación pública europea</h1>
+        <p class="lede">Datos limpios y estructurados de licitaciones y adjudicaciones de fuentes oficiales de datos abiertos en el Reino Unido, la UE y Alemania, listos para hojas de cálculo, herramientas de automatización y agentes de IA.</p>
+        <p class="byline">Creado por Elio Scipioni. Perfil: <a href="https://apify.com/elscipio">apify.com/elscipio</a>.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#actors">Ver los tres Actors</a>
+          <a class="btn btn-secondary" href="https://apify.com/elscipio">Abrir el perfil de Apify</a>
+        </div>
+      </section>
+
+      <section id="actors" aria-labelledby="actors-title">
+        <h2 id="actors-title">Actors</h2>
+        <p class="section-intro">Cada Actor se ejecuta en Apify y devuelve registros estructurados de fuentes públicas oficiales. El precio es Pay-Per-Event: se paga por cada resultado devuelto.</p>
+
+        <article class="actor" id="uk" aria-labelledby="uk-title">
+          <h2 id="uk-title">UK Public Tenders &amp; Awards (Find a Tender + Contracts Finder)</h2>
+          <p class="meta">ID de API: <code>elscipio~uk-public-tenders</code></p>
+          <p>Feed combinado y deduplicado de licitaciones públicas y adjudicaciones del Reino Unido a partir de las API OCDS 1.1 públicas oficiales de Find a Tender (Central Digital Platform, Procurement Act 2023) y Contracts Finder.</p>
+
+          <div class="grid-2">
+            <div>
+              <h3>Fuentes de datos</h3>
+              <ul class="plain">
+                <li>Find a Tender — API OCDS 1.1 pública oficial (Central Digital Platform, Procurement Act 2023)</li>
+                <li>Contracts Finder — API OCDS 1.1 pública oficial</li>
+              </ul>
+              <h3>Filtros</h3>
+              <ul class="plain">
+                <li>Prefijos CPV, palabras clave, nombre del órgano de contratación</li>
+                <li>Valor mínimo y máximo en GBP</li>
+                <li>Intervalo de fechas de publicación</li>
+                <li>Fase del anuncio: licitación, planificación/pipeline, adjudicación</li>
+                <li>Solo por encima del umbral; solo aptos para pymes</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Campos clave</h3>
+              <ul class="plain">
+                <li>Tipo de anuncio (por ejemplo UK4)</li>
+                <li>Indicador de umbral</li>
+                <li>Valores netos y brutos</li>
+                <li>IDs PPON del órgano de contratación</li>
+                <li>Códigos CPV, plazos, enlaces</li>
+              </ul>
+              <h3>Casos de uso</h3>
+              <ul class="plain">
+                <li>Supervisar nuevas licitaciones del Reino Unido que coincidan con códigos CPV, palabras clave, órgano de contratación o valor</li>
+                <li>Separar anuncios por encima del umbral y anuncios aptos para pymes</li>
+                <li>Exportar filas de licitaciones y adjudicaciones a una hoja de cálculo, un CRM o un flujo de trabajo</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="label">Entrada de ejemplo</p>
+          <pre><code>{"sources": ["find_a_tender", "contracts_finder"], "stages": ["tender"], "publishedFrom": "7d", "keywords": ["software"], "maxItems": 50}</code></pre>
+          <p class="note">Nombres de los campos de entrada: <code>sources</code>, <code>stages</code>, <code>publishedFrom</code>, <code>publishedTo</code>, <code>keywords</code>, <code>cpvPrefixes</code>, <code>buyerName</code>, <code>minValueGbp</code>, <code>maxValueGbp</code>, <code>aboveThresholdOnly</code>, <code>smeSuitableOnly</code>, <code>maxItems</code>, <code>includeRawOcds</code>.</p>
+
+          <p class="label">Llamada API de ejemplo</p>
+          <pre><code>curl -X POST "https://api.apify.com/v2/acts/elscipio~uk-public-tenders/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"stages":["tender"],"publishedFrom":"7d","maxItems":5}'</code></pre>
+
+          <p class="label">Salida de ejemplo (ilustrativa, abreviada)</p>
+          <pre><code>[
+  {
+    "noticeType": "UK4",
+    "aboveThreshold": true,
+    "valueNetGbp": 120000,
+    "valueGrossGbp": 144000,
+    "buyerPpon": "PPON-EXAMPLE",
+    "cpvCodes": ["48000000"],
+    "deadline": "2026-01-20",
+    "link": "https://www.find-tender.service.gov.uk/"
+  }
+]</code></pre>
+
+          <p class="price"><strong>Precios:</strong> $3.50 por 1,000 resultados en el plan Apify Free, hasta $2.00 por 1,000 en planes Apify superiores.</p>
+          <a class="btn" href="https://apify.com/elscipio/uk-public-tenders">Abrir en Apify Store</a>
+        </article>
+
+        <article class="actor" id="eu" aria-labelledby="eu-title">
+          <h2 id="eu-title">EU Public Tenders &amp; Grants (TED API v3 + EU Funding &amp; Tenders SEDIA)</h2>
+          <p class="meta">ID de API: <code>elscipio~eu-public-tenders-grants</code></p>
+          <p>Registros estructurados de TED Europa Search API v3 (Tenders Electronic Daily, Estados miembros de la UE + EEE) y de la API SEDIA del EU Funding &amp; Tenders Portal (Horizon Europe, Digital Europe, LIFE, Erasmus+, financiación en cascada y licitaciones institucionales de la UE).</p>
+
+          <div class="grid-2">
+            <div>
+              <h3>Fuentes de datos</h3>
+              <ul class="plain">
+                <li>TED Europa Search API v3 — Tenders Electronic Daily (Estados miembros de la UE + EEE)</li>
+                <li>API SEDIA del EU Funding &amp; Tenders Portal — Horizon Europe, Digital Europe, LIFE, Erasmus+, financiación en cascada y licitaciones institucionales de la UE</li>
+              </ul>
+              <h3>Filtros</h3>
+              <ul class="plain">
+                <li>País, CPV, palabra clave, valor</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Campos clave</h3>
+              <ul class="plain">
+                <li>ID del anuncio/convocatoria, título, descripción, URL del portal</li>
+                <li>Nombre, país y ciudad del órgano de contratación</li>
+                <li>Adjudicaciones y adjudicatarios cuando se publican</li>
+              </ul>
+              <h3>Casos de uso</h3>
+              <ul class="plain">
+                <li>Seguir anuncios de licitación de la UE y el EEE junto con convocatorias de financiación de la UE</li>
+                <li>Filtrar por país, CPV, palabra clave o valor</li>
+                <li>Recopilar datos de órganos de contratación y adjudicatarios publicados para prospección o análisis</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="label">Entrada de ejemplo</p>
+          <pre><code>{"maxItems": 5}</code></pre>
+          <p class="note">Los filtros de país, CPV y palabra clave están disponibles en el formulario de entrada de la Store.</p>
+
+          <p class="label">Salida de ejemplo (ilustrativa, abreviada)</p>
+          <pre><code>[
+  {
+    "id": "NOTICE-OR-CALL-ID",
+    "title": "Example notice or call title",
+    "description": "Abbreviated description.",
+    "portalUrl": "https://ted.europa.eu/",
+    "buyerName": "Example contracting authority",
+    "buyerCountry": "BE",
+    "buyerCity": "Brussels",
+    "winners": []
+  }
+]</code></pre>
+
+          <p class="price"><strong>Precios:</strong> $3.00 por 1,000 resultados en el plan Free, hasta $2.40 por 1,000 en planes superiores.</p>
+          <a class="btn" href="https://apify.com/elscipio/eu-public-tenders-grants">Abrir en Apify Store</a>
+        </article>
+
+        <article class="actor" id="de" aria-labelledby="de-title">
+          <h2 id="de-title">Germany Public Tenders &amp; Awards (Öffentliche Vergabe OCDS)</h2>
+          <p class="meta">ID de API: <code>elscipio~de-public-tenders</code></p>
+          <p>Filas limpias de la API oficial de datos abiertos del Bekanntmachungsservice en oeffentlichevergabe.de. La fuente publica exportaciones OCDS 1.1 diarias bajo CC0 1.0 y cubre anuncios federales, los 16 Bundesländer y anuncios municipales / por debajo del umbral. El Actor descarga y descomprime las exportaciones ZIP diarias y devuelve filas limpias.</p>
+
+          <div class="grid-2">
+            <div>
+              <h3>Fuentes de datos</h3>
+              <ul class="plain">
+                <li>API oficial de datos abiertos del Bekanntmachungsservice en oeffentlichevergabe.de</li>
+                <li>Exportaciones OCDS 1.1 diarias bajo CC0 1.0</li>
+                <li>Ámbito federal, los 16 Bundesländer y anuncios municipales / por debajo del umbral</li>
+              </ul>
+              <h3>Filtros</h3>
+              <ul class="plain">
+                <li>Hay filtros de Bundesland/NUTS y CPV</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Campos clave</h3>
+              <ul class="plain">
+                <li>Correo electrónico y teléfono del órgano de contratación</li>
+                <li>Códigos CPV</li>
+                <li>Regiones NUTS asignadas a Bundesländer</li>
+                <li>Enlaces a portales de contratación electrónica</li>
+                <li>Adjudicatarios de contratos</li>
+              </ul>
+              <h3>Casos de uso</h3>
+              <ul class="plain">
+                <li>Elaborar listas de órganos de contratación públicos alemanes con datos de contacto publicados</li>
+                <li>Filtrar anuncios por Bundesland/NUTS o CPV</li>
+                <li>Seguir enlaces a portales de contratación electrónica y adjudicatarios publicados</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="stat">En una muestra real de 715 anuncios publicados el 22 de diciembre de 2026, el 99.3% incluía una dirección de correo electrónico del órgano de contratación.</p>
+
+          <p class="label">Entrada de ejemplo</p>
+          <pre><code>{"maxItems": 5}</code></pre>
+          <p class="note">Hay filtros de Bundesland/NUTS y CPV.</p>
+
+          <p class="label">Salida de ejemplo (ilustrativa, abreviada)</p>
+          <pre><code>[
+  {
+    "buyerEmail": "procurement@example.gov.de",
+    "buyerPhone": "+49 30 000000",
+    "cpvCodes": ["45000000"],
+    "nuts": "DE300",
+    "bundesland": "Berlin",
+    "portalUrl": "https://www.oeffentlichevergabe.de/",
+    "winners": []
+  }
+]</code></pre>
+
+          <p class="price"><strong>Precios:</strong> $3.00 por 1,000 resultados en el plan Free, hasta $2.00 por 1,000 en planes superiores.</p>
+          <a class="btn" href="https://apify.com/elscipio/de-public-tenders">Abrir en Apify Store</a>
+        </article>
+      </section>
+
+      <section id="who" aria-labelledby="who-title">
+        <h2 id="who-title">Para quién es</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Equipos de ventas y de licitaciones</h3>
+            <p>Supervisión de nuevas licitaciones.</p>
+          </article>
+          <article class="card">
+            <h3>Agencias de generación de leads</h3>
+            <p>Elaboración de listas de prospectos de compradores públicos y adjudicatarios.</p>
+          </article>
+          <article class="card">
+            <h3>Consultores de subvenciones y licitaciones</h3>
+            <p>Seguimiento de convocatorias para clientes.</p>
+          </article>
+          <article class="card">
+            <h3>Desarrolladores y analistas</h3>
+            <p>Incorporación de datos de contratación en paneles, CRM, flujos de n8n/Make/Zapier o agentes de IA (MCP).</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="how" aria-labelledby="how-title">
+        <h2 id="how-title">Cómo funciona</h2>
+        <ol class="steps">
+          <li>Los Actors se ejecutan en Apify.</li>
+          <li>Llamarlos desde Apify Console, la API de Apify o integraciones.</li>
+          <li>Exportar resultados como JSON, CSV o Excel.</li>
+          <li>Pagar solo por cada resultado devuelto (Pay-Per-Event). El Actor en sí no requiere suscripción.</li>
+          <li>No se necesitan claves API para las fuentes oficiales subyacentes.</li>
+          <li>Los Actors no usan un navegador headless ni proxies.</li>
+        </ol>
+        <p class="note">Sustituya <code>YOUR_APIFY_TOKEN</code> en el ejemplo de API por su propio token de Apify. El ejemplo usa solo un marcador de posición.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>&copy; 2026 Elio Scipioni. <a href="https://apify.com/elscipio">Perfil de Apify</a>.</p>
+      <p>Los datos proceden de fuentes públicas oficiales; consulte los términos de cada fuente. No afiliado al Gobierno del Reino Unido, a la Comisión Europea ni al Gobierno Federal de Alemania.</p>
+    </div>
+  </footer>
+</body>
+</html>
